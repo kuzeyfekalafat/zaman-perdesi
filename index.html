@@ -17,6 +17,48 @@ footer{border-top:1px solid #292832;margin-top:25px;padding:28px 0 95px;color:va
 .mobilebar{display:none}.overlay{display:none;position:fixed;inset:0;z-index:80;background:#000e;backdrop-filter:blur(8px);padding:14px;overflow:auto;align-items:center;justify-content:center}.dialog{width:min(760px,100%);max-height:92dvh;overflow:auto;background:#15161d;border:1px solid #403a34;border-radius:15px;padding:21px;position:relative}.close{position:absolute;right:13px;top:9px;background:none;border:0;color:white;font-size:26px}.dialog h2{font:500 27px Georgia,serif;margin:0 35px 16px 0}.detail-layout{display:grid;grid-template-columns:160px 1fr;gap:18px}.detail-poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px}.detail-copy{font-size:13px;color:#c8c4c5}.meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tag{border:1px solid #50442d;color:var(--gold2);padding:4px 8px;font-size:9px;border-radius:2px}.player{width:100%;aspect-ratio:16/9;background:#050609;border-radius:8px;margin-top:15px;display:grid;place-items:center;color:#aaa;text-align:center;padding:14px}.player video{width:100%;height:100%;object-fit:contain}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}.field label{font-size:11px;color:var(--muted)}.field input,.field textarea,.field select{background:#090a0f;color:white;border:1px solid #3b3941;border-radius:6px;padding:10px;width:100%}.field textarea{min-height:75px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wide{grid-column:1/-1}.admin-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #3a3740;border-radius:9px;width:100%}
 @media(max-width:850px){.nav{display:none}.mobile-menu{display:inline-flex}.poster-card{flex-basis:145px;max-width:145px}.genre-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.wrap{width:calc(100% - 24px)}.head{height:60px}.mark{width:35px;height:35px}.brand b{font-size:10px}.brand small{font-size:8px}.actions .member{display:none}.actions .btn{padding:9px 11px}.hero{padding-top:10px}.hero-stage{min-height:500px;border-radius:11px}.hero-figure{right:-2%;width:53%;height:69%;top:5%;opacity:.5}.hero-content{padding:23px}.hero h1{font-size:48px}.hero p{font-size:13px}.hero-label{right:10px;bottom:10px;font-size:7px}.section{padding:22px 0}.section-head{align-items:center}.poster-card{flex-basis:132px;max-width:132px}.feature-band{grid-template-columns:1fr;gap:12px;padding:21px}.universe-mark{min-height:120px}.genre-grid{grid-template-columns:repeat(2,1fr);gap:8px}.genre{min-height:92px;padding:12px}.genre b{font-size:15px}.universe-strip{grid-template-columns:1fr}.universe-tile{min-height:110px}.news-box{display:block;padding:19px}.news-box .btn{margin-top:13px;width:100%}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:45;justify-content:space-around;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#0b0c11f2;border-top:1px solid #33313a;backdrop-filter:blur(15px)}.mobilebar a{font-size:9px;text-align:center;color:#c3bec1;min-width:0}.mobilebar span{display:block;font-size:17px;color:var(--gold);margin-bottom:1px}.detail-layout{grid-template-columns:95px 1fr;gap:12px}.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}footer{padding-bottom:100px}}
+
+/* CINEMATIC STUDIO REDESIGN — visual direction */
+:root{--bg:#07080c;--gold:#d9b86e;--gold2:#f3dfad}
+body{background:#07080c}
+header{position:absolute;left:0;right:0;top:0;background:linear-gradient(180deg,#05060be8,#05060b00);border:0}
+.head{height:88px}.brand-mark{border-radius:2px;transform:rotate(45deg);background:#08090b99}.brand-mark span{transform:rotate(-45deg)}
+.hero{padding:0;width:100%;max-width:none}
+.hero-panel{min-height:min(820px,100svh);border:0;border-radius:0;background:#090a10 url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2400&q=90') center 42%/cover no-repeat}
+.hero-panel:before{background:linear-gradient(90deg,#05060bf2 0%,#05060bc9 37%,#05060b18 100%),linear-gradient(0deg,#07080c 0%,transparent 50%,#05060b66 100%)}
+.hero-panel:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 75% 35%,#e4bf7440,transparent 32%)}
+.hero-art{inset:0;background:linear-gradient(120deg,transparent 40%,#d7b66d10 41%,transparent 42%);opacity:1}
+.hero-copy{padding-top:100px;max-width:740px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(58px,10vw,112px);line-height:.88;letter-spacing:-3px;text-transform:uppercase}
+.hero h1:after{content:"";display:block;width:92px;height:2px;background:var(--gold);margin-top:25px}
+.hero p{font-size:15px;line-height:1.9;max-width:470px}
+.hero-label{border-radius:0;letter-spacing:3px;padding:10px 14px;background:#090a0b88}
+.section{padding-top:64px;padding-bottom:64px}
+.section-head h2{font-family:Georgia,serif;font-size:clamp(30px,5vw,48px);letter-spacing:-1px}
+.poster-card{flex-basis:clamp(155px,18vw,220px);max-width:clamp(155px,18vw,220px)}
+.poster{border-radius:2px;border:1px solid #ffffff26;box-shadow:0 12px 35px #0008}
+.poster-card h3{font-family:Georgia,serif;font-size:16px;letter-spacing:.2px}
+.poster-status{border-radius:0;letter-spacing:2px}
+.universe{width:100%;min-height:600px;background:linear-gradient(90deg,#07080df2,#07080d55),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=90') center/cover no-repeat}
+.universe-inner{padding-top:100px;padding-bottom:100px}
+.universe h2{font-family:Georgia,serif;font-size:clamp(55px,9vw,100px);line-height:.85;letter-spacing:-2px}
+.universe h2 span{color:var(--gold)}
+.category-grid{gap:0;border-top:1px solid #ffffff22;border-left:1px solid #ffffff22}
+.category{border-radius:0;background:linear-gradient(145deg,#1a1a20,#0a0b10);border-color:#ffffff22;min-height:125px}
+.category strong{font:500 22px Georgia,serif}
+.newsletter{border-radius:0;background:linear-gradient(90deg,#101117e8,#10111799),url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1800&q=85') center/cover;padding:40px}
+.newsletter h2{font:500 38px Georgia,serif}
+footer{padding-top:48px}
+@media(max-width:560px){
+ .head{height:70px}.hero-panel{min-height:780px;background-position:58% center}
+ .hero-copy{padding:95px 22px 65px}.hero h1{font-size:65px;line-height:.9}
+ .hero p{font-size:13px}.hero-art{display:none}
+ .section{padding-top:45px;padding-bottom:45px}
+ .poster-card{flex:0 0 155px;max-width:155px}
+ .universe{min-height:540px}.universe-inner{padding-top:70px;padding-bottom:70px}
+ .newsletter{padding:25px}
+}
+
 </style></head><body>
 <header><div class="wrap head"><a class="brand" href="#"><span class="mark">ZP</span><b>ZAMAN PERDESİ<small>FİLM</small></b></a><nav class="nav"><a href="#filmler">Filmler</a><a href="#evren">Evrenler</a><a href="#koleksiyonlar">Koleksiyonlar</a><a href="#haberler">Haberler</a><a href="#hakkimizda">Stüdyo</a></nav><div class="actions"><button class="btn ghost member" id="memberBtn">Üye girişi</button><button class="btn gold" id="adminBtn">Yönetim</button><button class="btn search" id="searchBtn" aria-label="Ara">⌕</button></div></div></header>
 <main>
