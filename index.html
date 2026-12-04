@@ -97,6 +97,33 @@ footer{padding:50px 0 32px;border-top:1px solid var(--line);background:#07080b}.
   .auth-panel .auth-submit{width:min(240px,82%)!important;max-width:240px!important;height:56px!important;min-height:56px!important;max-height:56px!important;flex-basis:56px!important}
 }
 
+/* Unified ZPE member window: cinematic banner + compact tabbed form */
+.auth-shell{width:min(560px,100%);min-height:0;display:flex;flex-direction:column;border:1px solid #8ba9d866;border-radius:3px;background:#0a1221}
+.auth-art{min-height:154px;height:154px;flex:0 0 154px;padding:22px 26px;background-position:center 43%}
+.auth-art-copy{display:none}
+.auth-art-bottom{font-size:8px}
+.auth-panel{padding:30px clamp(22px,5vw,42px) 28px;justify-content:flex-start;background:radial-gradient(ellipse at 88% 8%,#477bc52b,transparent 38%),linear-gradient(145deg,#111d32,#0a1221 60%,#080d18)}
+.auth-tabs{display:flex;width:max-content;max-width:100%;gap:4px;padding:4px;margin:16px 0 18px;border:1px solid #ffffff1d;border-radius:7px;background:#070c16}
+.auth-tab{min-width:112px;padding:10px 16px;border:0;border-radius:5px;background:transparent;color:#9ca6b6;font-size:12px;font-weight:700;letter-spacing:.3px}
+.auth-tab.active{background:linear-gradient(110deg,#f0dfb4,#c7a35d);color:#17130b;box-shadow:0 4px 16px #d9b96f20}
+.auth-panel h2{margin:0 0 7px;font-size:36px}
+.auth-intro{margin:0 0 22px}
+.auth-field{margin-bottom:14px}
+.auth-field input{height:48px}
+.auth-eye{height:48px}
+.auth-submit{margin-top:8px!important}
+.auth-switch{display:none}
+.auth-legal{margin-top:22px;padding-top:13px}
+@media(max-width:680px){
+ .auth-overlay{padding:0;align-items:stretch}
+ .auth-shell{width:100%;min-height:100%;min-height:100dvh;border:0;border-top:1px solid #d9b96f66;border-radius:0}
+ .auth-art{height:154px;min-height:154px;flex-basis:154px;padding:20px 24px}
+ .auth-panel{padding:28px 25px 38px}
+ .auth-panel h2{font-size:34px}
+ .auth-tabs{margin:15px 0 17px}
+ .auth-tab{min-width:108px;padding:10px 14px}
+ .auth-legal{margin-top:22px}
+}
 </style>
 </head>
 <body>
@@ -150,6 +177,10 @@ footer{padding:50px 0 32px;border-top:1px solid var(--line);background:#07080b}.
     <div class="auth-panel">
       <button class="auth-close" data-close="authOverlay" aria-label="Kapat">×</button>
       <div class="auth-kicker">ZAMAN PERDESİ EVRENİ ÜYELİK</div>
+      <div class="auth-tabs" role="tablist" aria-label="Üyelik işlemi">
+        <button type="button" class="auth-tab active" id="authLoginTab" role="tab" aria-selected="true">Giriş Yap</button>
+        <button type="button" class="auth-tab" id="authRegisterTab" role="tab" aria-selected="false">Kayıt Ol</button>
+      </div>
       <h2 id="authTitle">Üye girişi</h2>
       <p class="auth-intro" id="authIntro">Kişisel sinema alanına hoş geldin.</p>
       <div class="auth-field"><label for="authEmail">E-posta adresi</label><input id="authEmail" type="email" autocomplete="email" placeholder="ornek@eposta.com"></div>
@@ -193,6 +224,10 @@ document.querySelectorAll("[data-filter]").forEach(x=>x.onclick=()=>{activeFilte
 $("clearFilter").onclick=()=>{activeFilter="Tümü";render()};
 function setAuthMode(register){
  registerMode=register;
+ $("authLoginTab").classList.toggle("active",!register);
+ $("authRegisterTab").classList.toggle("active",register);
+ $("authLoginTab").setAttribute("aria-selected",String(!register));
+ $("authRegisterTab").setAttribute("aria-selected",String(register));
  $("authTitle").textContent=register?"Üye kaydı":"Üye girişi";
  $("authIntro").textContent=register?"Zaman Perdesi Evreni'ne katıl ve kişisel sinema alanını oluştur.":"Kişisel sinema alanına hoş geldin.";
  $("authSubmit").innerHTML=(register?"Hesap oluştur":"Giriş yap")+' <span>→</span>';
@@ -205,6 +240,8 @@ function setAuthMode(register){
 }
 $("memberBtn").onclick=()=>{setAuthMode(false);show("authOverlay")};
 $("authToggle").onclick=()=>setAuthMode(!registerMode);
+$("authLoginTab").onclick=()=>setAuthMode(false);
+$("authRegisterTab").onclick=()=>setAuthMode(true);
 $("authEye").onclick=()=>{const p=$("authPassword");p.type=p.type==="password"?"text":"password";$("authEye").setAttribute("aria-label",p.type==="password"?"Şifreyi göster":"Şifreyi gizle")};
 $("authForgot").onclick=async()=>{const e=$("authEmail").value.trim();if(!e)return alert("Şifre sıfırlama bağlantısı için önce e-posta adresini yaz.");try{await sendPasswordResetEmail(auth,e);alert("Şifre sıfırlama bağlantısı e-posta adresine gönderildi.")}catch(err){alert("Bağlantı gönderilemedi: "+err.message)}};
 $("authSubmit").onclick=async()=>{try{const e=$("authEmail").value.trim(),p=$("authPassword").value;if(!e||!p)throw Error("E-posta ve şifre alanlarını doldur.");if(registerMode&&p!==$("authConfirm").value)throw Error("Şifre alanları birbiriyle eşleşmiyor.");if(registerMode)await createUserWithEmailAndPassword(auth,e,p);else await signInWithEmailAndPassword(auth,e,p);hide("authOverlay")}catch(e){alert("İşlem başarısız: "+e.message)}};
