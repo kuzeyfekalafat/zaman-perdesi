@@ -429,12 +429,12 @@ async function uploadPosterToImageKit(currentUrl){
  const idToken=await currentUser.getIdToken(true);
  $("uploadProgress").textContent="Vercel bağlantısı kontrol ediliyor…";
  try{
-  const ping=await fetch("/api/imagekit-ping",{method:"GET",cache:"no-store"});
+  const ping=await fetch("/api/imagekit-ping",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",cache:"no-store"});
   if(!ping.ok)throw Error("HTTP "+ping.status);
   const pingResult=await ping.json().catch(()=>({}));
   if(!pingResult.ok)throw Error("Sunucu test yanıtı geçersiz.");
  }catch(networkError){
-  throw Error("Vercel sayfasına GET bağlantı testi başarısız. Bu hata ImageKit yüklemesinden önce oluşuyor. Teknik ayrıntı: "+(networkError?.message||"Failed to fetch"));
+  throw Error("Vercel'e küçük POST bağlantı testi başarısız. Bu hata ImageKit yüklemesinden önce oluşuyor. Teknik ayrıntı: "+(networkError?.message||"Failed to fetch"));
  }
  $("uploadProgress").textContent="Vercel bağlantısı tamam. Afiş sunucu üzerinden ImageKit'e yükleniyor…";
  let response;
