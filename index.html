@@ -48,6 +48,11 @@ footer{padding:50px 0 32px;border-top:1px solid var(--line);background:#07080b}.
 .portal-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:5px 0 12px}.portal-items a{display:flex;align-items:center;min-height:42px;padding:9px 10px;background:#141a27;color:#d9dce5;font-size:12px;line-height:1.35;transition:.2s}.portal-items a:hover{border-color:var(--gold);color:var(--gold2);background:#201d17}.portal-items a.portal-wide{grid-column:1/-1}.portal-foot{padding:13px 19px calc(13px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#0a0c12;display:flex;gap:9px}.portal-foot .btn{flex:1}body.portal-open{overflow:hidden}
 @media(max-width:700px){.portal-drawer{width:min(440px,94vw)}.portal-head{padding:17px 16px 12px}.portal-scroll{padding:9px 15px 26px}.portal-items a{min-height:44px}.head{gap:10px}.head-actions{gap:6px}}
 @media(min-width:701px){.portal-drawer{width:min(500px,42vw)}}
+
+/* Ensure the portal trigger is visible at every viewport size */
+#menuBtn{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;padding:0;font-size:23px;line-height:1;color:#e7cf9b;border:1px solid #d9b96f88;background:#151923;position:relative;z-index:5}
+@media(max-width:900px){#header .nav{display:none!important}#header .head-actions .member,#header .head-actions #adminBtn{display:none!important}#header .head-actions{margin-left:auto;flex:0 0 auto}#header .head{display:flex;justify-content:space-between;gap:12px}}
+@media(min-width:901px){#menuBtn{display:inline-flex!important}}
 </style>
 </head>
 <body>
