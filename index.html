@@ -72,6 +72,31 @@ footer{padding:50px 0 32px;border-top:1px solid var(--line);background:#07080b}.
 @media(max-width:680px){.auth-overlay{padding:0;align-items:stretch}.auth-shell{width:100%;min-height:100%;min-height:100dvh;grid-template-columns:1fr;grid-template-rows:170px 1fr;border:0;border-top:1px solid #d9b96f66}.auth-art{min-height:170px;padding:20px 24px;background-position:center 42%}.auth-art-top{gap:10px}.auth-emblem{width:34px;height:34px;font-size:10px}.auth-art-label{font-size:8px;letter-spacing:1.8px}.auth-art-copy{display:none}.auth-art-bottom{font-size:7px}.auth-panel{padding:36px 25px 42px;justify-content:flex-start}.auth-panel h2{font-size:34px}.auth-intro{margin-bottom:25px}.auth-close{top:14px;right:16px;z-index:3;background:#080a0c77}.auth-legal{margin-top:26px}.auth-submit{height:54px}}
 @media(min-width:681px) and (max-height:700px){.auth-shell{min-height:500px}.auth-art{min-height:500px}.auth-panel{padding-top:35px;padding-bottom:35px}.auth-intro{margin-bottom:18px}.auth-field{margin-bottom:13px}.auth-legal{margin-top:18px}}
 
+
+/* Final auth CTA sizing: compact horizontal buttons on every screen */
+.auth-panel .auth-submit{
+  display:flex!important;
+  box-sizing:border-box!important;
+  width:min(240px,100%)!important;
+  min-width:0!important;
+  max-width:240px!important;
+  height:56px!important;
+  min-height:56px!important;
+  max-height:56px!important;
+  aspect-ratio:auto!important;
+  flex:0 0 56px!important;
+  align-self:center!important;
+  margin:10px auto 0!important;
+  padding:0 22px!important;
+  flex-direction:row!important;
+  justify-content:space-between!important;
+  gap:18px!important;
+  border-radius:2px!important;
+}
+@media(max-width:680px){
+  .auth-panel .auth-submit{width:min(240px,82%)!important;max-width:240px!important;height:56px!important;min-height:56px!important;max-height:56px!important;flex-basis:56px!important}
+}
+
 </style>
 </head>
 <body>
