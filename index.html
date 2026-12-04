@@ -315,9 +315,9 @@ footer{padding:50px 0 32px;border-top:1px solid var(--line);background:#07080b}.
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import{getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 import{getFirestore,collection,addDoc,getDocs,doc,updateDoc,deleteDoc}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-import{getStorage,ref as storageRef,uploadBytesResumable,getDownloadURL}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+
 const firebaseConfig={apiKey:"AIzaSyBqhatIKXnwZu67OS14BdWofFt6yNnWFP0",authDomain:"zamanperdesifilm-db723.firebaseapp.com",projectId:"zamanperdesifilm-db723",storageBucket:"zamanperdesifilm-db723.firebasestorage.app",messagingSenderId:"898941371069",appId:"1:898941371069:web:bbf45cca7d3ca68ac92dd4"};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app),ADMIN_EMAIL="zamanperdesifilm@gmail.com";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),ADMIN_EMAIL="zamanperdesifilm@gmail.com";
 let films=[],currentUser=null,registerMode=false,activeFilter="Tümü";
 const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),show=id=>$(id).style.display="flex",hide=id=>$(id).style.display="none";
 window.addEventListener("scroll",()=> $("header").classList.toggle("scrolled",scrollY>30));
@@ -415,22 +415,25 @@ $("cancelFilm").onclick=reset;
 async function remove(id){if(!confirm("Film kaydı silinsin mi?"))return;try{await deleteDoc(doc(db,"films",id));await load()}catch(e){alert(e.message)}}
 async function uploadFilmFile(inputId,kind,currentUrl){
  const file=$(inputId).files?.[0];if(!file)return currentUrl||"";
+ const limits={poster:15*1024*1024,trailerasync function uploadFilmFile(inputId,kind,currentUrl){
+ const file=$(inputId).files?.[0];if(!file)return currentUrl||"";
  const limits={poster:15*1024*1024,trailer:500*1024*1024,movie:5*1024*1024*1024};
  if(file.size>limits[kind])throw Error(kind==="poster"?"Afiş dosyası 15 MB sınırını aşıyor.":kind==="trailer"?"Fragman dosyası 500 MB sınırını aşıyor.":"Film dosyası 5 GB sınırını aşıyor.");
  const allowed=kind==="poster"?/^image\/(jpeg|png|webp|avif)$/:/^video\/(mp4|webm|quicktime)$/;
  if(!allowed.test(file.type))throw Error("Bu dosya türü desteklenmiyor: "+file.name);
  const safeName=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_");
- const path="films/"+($("filmId").value||("new-"+Date.now()))+"/"+kind+"-"+Date.now()+"-"+safeName;
- const task=uploadBytesResumable(storageRef(storage,path),file,{contentType:file.type});
- await new Promise((resolve,reject)=>task.on("state_changed",snap=>{
-  const pct=Math.round(snap.bytesTransferred/snap.totalBytes*100);
-  $("uploadProgress").textContent=kind+" yükleniyor: "+pct+"%";
- },reject,resolve));
- $("uploadProgress").textContent=kind+" yüklendi.";
- return await getDownloadURL(task.snapshot.ref);
-}
-["posterFile","trailerFile","movieFile"].forEach(id=>$(id).addEventListener("change",()=>{
- const file=$(id).files?.[0],target=$(id==="posterFile"?"posterFileName":id==="trailerFile"?"trailerFileName":"movieFileName");
+ const filmId=$("filmId").value||("new-"+Date.now());
+ const authResponse=await fetch("/api/imagekit-auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({})});
+ if(!authResponse.ok)throw Error("ImageKit güvenli bağlantısı hazırlanamadı ("+authResponse.status+").");
+ const auth=await authResponse.json();
+ const data=new FormData();data.append("file",file);data.append("fileName",kind+"-"+Date.now()+"-"+safeName);
+ data.append("folder","/films/"+filmId);data.append("useUniqueFileName","true");
+ data.append("publicKey",auth.publicKey);data.append("token",auth.token);data.append("expire",String(auth.expire));data.append("signature",auth.signature);
+ const response=await fetch("https://upload.imagekit.io/api/v1/files/upload",{method:"POST",body:data});
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok)throw Error(result.message||"ImageKit dosya yüklemesi başarısız ("+response.status+").");
+ $("uploadProgress").textContent=kind+" ImageKit'e yüklendi.";return result.url||"";
+}:id==="trailerFile"?"trailerFileName":"movieFileName");
  target.textContent=file?file.name+" · "+(file.size/1024/1024).toFixed(1)+" MB":"Henüz dosya seçilmedi.";
 }));
 $("filmForm").onsubmit=async e=>{e.preventDefault();if(!currentUser||currentUser.email!==ADMIN_EMAIL)return alert("Yönetici girişi gerekli.");try{
