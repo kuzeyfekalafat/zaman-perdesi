@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="ZPE özel amblemi">
+<defs>
+ <radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#20202a"/><stop offset="1" stop-color="#050609"/></radialGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".45" stop-color="#d9b96f"/><stop offset="1" stop-color="#8d642d"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="80" cy="80" r="76" fill="url(#bg)" stroke="url(#gold)" stroke-width="2.5"/>
+<circle cx="80" cy="80" r="67" fill="none" stroke="#d9b96f" stroke-opacity=".42" stroke-width="1"/>
+<path d="M49 48H111L51 112H111" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter" filter="url(#glow)"/>
+<path d="M80 54V106M66 54H94L80 68L66 54ZM66 106H94L80 92L66 106Z" fill="none" stroke="#f1d99f" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="80" cy="80" r="3.5" fill="#f4e4b7"/>
+<path d="M29 80H43M117 80H131" stroke="#d9b96f" stroke-width="1.5" opacity=".8"/>
+<text x="80" y="139" text-anchor="middle" fill="#e7cb8b" font-family="Georgia,serif" font-size="9" letter-spacing="3">Z P E</text>
+</svg>
