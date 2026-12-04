@@ -124,6 +124,26 @@ footer{padding:50px 0 32px;border-top:1px solid var(--line);background:#07080b}.
  .auth-tab{min-width:108px;padding:10px 14px}
  .auth-legal{margin-top:22px}
 }
+
+/* Mobile film detail: keep the poster beside the heading, then let the synopsis use the full dialog width. */
+@media(max-width:700px){
+  #detailOverlay{padding:10px;align-items:flex-start}
+  #detailOverlay .dialog{width:100%;max-height:calc(100dvh - 20px);padding:54px 16px 18px;overflow:auto}
+  #detailOverlay .close{top:10px;right:12px;z-index:3}
+  #detailOverlay .detail-layout{display:grid;grid-template-columns:minmax(92px,31%) minmax(0,1fr);gap:10px 13px;align-items:start}
+  #detailOverlay .detail-layout>.poster{grid-column:1;grid-row:1 / span 3;width:100%;min-width:0}
+  #detailOverlay .detail-layout>div:nth-child(2){display:contents}
+  #detailOverlay .detail-layout .eyebrow{grid-column:2;grid-row:1;overflow-wrap:anywhere;font-size:8px;letter-spacing:2px}
+  #detailOverlay .detail-layout h2{grid-column:2;grid-row:2;font-size:clamp(23px,6vw,31px)!important;line-height:1.08;overflow-wrap:anywhere;margin:3px 0!important}
+  #detailOverlay .detail-layout .tags{grid-column:2;grid-row:3;margin:4px 0;gap:5px}
+  #detailOverlay .detail-layout .detail-copy{grid-column:1 / -1;margin:10px 0 0;min-width:0;font-size:14px;line-height:1.75;overflow-wrap:anywhere}
+  #detailOverlay .player{width:100%;margin-top:18px}
+}
+@media(min-width:701px){
+  #detailOverlay .dialog{position:relative;padding-top:58px}
+  #detailOverlay .close{top:12px;right:16px;z-index:3}
+}
+
 </style>
 </head>
 <body>
