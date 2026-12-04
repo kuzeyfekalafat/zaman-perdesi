@@ -299,7 +299,7 @@ footer{padding:50px 0 32px;border-top:1px solid var(--line);background:#07080b}.
     </div>
   </section>
 </div>
-<div class="overlay" id="adminOverlay"><div class="dialog"><button class="close" data-close="adminOverlay">×</button><h2 style="font:28px Georgia,serif">Stüdyo yönetimi</h2><div id="adminLogin"><p class="detail-copy">Yönetici hesabınla giriş yap.</p><div class="field"><label>E-posta</label><input id="adminEmail" type="email"></div><div class="field"><label>Şifre</label><input id="adminPassword" type="password"></div><button class="btn primary" id="adminLoginSubmit">Yönetici girişi</button></div><div id="adminPanel" hidden><div style="display:flex;gap:8px;margin-bottom:16px"><button class="btn primary" id="newFilmBtn">+ Yeni film</button><button class="btn" id="adminLogout">Çıkış</button></div><form id="filmForm" hidden><input type="hidden" id="filmId"><div class="form-grid"><div class="field"><label>Film adı *</label><input id="fAd" required></div><div class="field"><label>Tür / kategoriler</label><input id="fTur"></div><div class="field"><label>Yayın yılı</label><input id="fYil"></div><div class="field"><label>Süre</label><input id="fSure"></div><div class="field"><label>Durum</label><select id="fStatus"><option>Planlandı</option><option>Yakında</option><option>Yayında</option><option>Yapım aşamasında</option></select></div><div class="field"><label>Evren / koleksiyon</label><input id="fUniverse" placeholder="VANGUARD / Bağımsız"></div><div class="field"><label>Kahraman / karakter</label><input id="fCharacter"></div><div class="field"><label>Öne çıkarılsın mı?</label><select id="fFeatured"><option value="false">Hayır</option><option value="true">Evet</option></select></div><div class="field wide"><label>Afiş görseli — dosya seç</label><input id="posterFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif"><small class="upload-note" id="posterFileName">JPG, PNG, WEBP veya AVIF · En fazla 15 MB</small><label>İsteğe bağlı görsel bağlantısı</label><input id="fPoster" type="url" placeholder="Dosya yerine bağlantı kullanmak istersen"></div><div class="field wide"><label>Film konusu</label><textarea id="fKonu"></textarea></div><div class="field"><label>Fragman — YouTube bağlantısı</label><input id="fTrailer" type="url" placeholder="https://www.youtube.com/watch?v=..."></div><div class="field"><label>Uzun metraj film — YouTube bağlantısı</label><input id="fWatch" type="url" placeholder="https://www.youtube.com/watch?v=..."></div><div class="field wide"><div id="uploadProgress" class="upload-note" role="status" aria-live="polite"></div></div><div class="field"><label>Yönetmen</label><input id="fYonetmen"></div><div class="field"><label>Senarist</label><input id="fSenarist"></div>
+<div class="overlay" id="adminOverlay"><div class="dialog"><button class="close" data-close="adminOverlay">×</button><h2 style="font:28px Georgia,serif">Stüdyo yönetimi</h2><div id="adminLogin"><p class="detail-copy">Yönetici hesabınla giriş yap.</p><div class="field"><label>E-posta</label><input id="adminEmail" type="email"></div><div class="field"><label>Şifre</label><input id="adminPassword" type="password"></div><button class="btn primary" id="adminLoginSubmit">Yönetici girişi</button></div><div id="adminPanel" hidden><div style="display:flex;gap:8px;margin-bottom:16px"><button class="btn primary" id="newFilmBtn">+ Yeni film</button><button class="btn" id="adminLogout">Çıkış</button></div><form id="filmForm" hidden><input type="hidden" id="filmId"><div class="form-grid"><div class="field"><label>Film adı *</label><input id="fAd" required></div><div class="field"><label>Tür / kategoriler</label><input id="fTur"></div><div class="field"><label>Yayın yılı</label><input id="fYil"></div><div class="field"><label>Süre</label><input id="fSure"></div><div class="field"><label>Durum</label><select id="fStatus"><option>Planlandı</option><option>Yakında</option><option>Yayında</option><option>Yapım aşamasında</option></select></div><div class="field"><label>Evren / koleksiyon</label><input id="fUniverse" placeholder="VANGUARD / Bağımsız"></div><div class="field"><label>Kahraman / karakter</label><input id="fCharacter"></div><div class="field"><label>Öne çıkarılsın mı?</label><select id="fFeatured"><option value="false">Hayır</option><option value="true">Evet</option></select></div><div class="field wide"><label>Afiş görseli — dosya seç</label><input id="posterFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif"><small class="upload-note" id="posterFileName">JPG, PNG, WEBP veya AVIF · En fazla 4 MB</small><label>İsteğe bağlı görsel bağlantısı</label><input id="fPoster" type="url" placeholder="Dosya yerine bağlantı kullanmak istersen"></div><div class="field wide"><label>Film konusu</label><textarea id="fKonu"></textarea></div><div class="field"><label>Fragman — YouTube bağlantısı</label><input id="fTrailer" type="url" placeholder="https://www.youtube.com/watch?v=..."></div><div class="field"><label>Uzun metraj film — YouTube bağlantısı</label><input id="fWatch" type="url" placeholder="https://www.youtube.com/watch?v=..."></div><div class="field wide"><div id="uploadProgress" class="upload-note" role="status" aria-live="polite"></div></div><div class="field"><label>Yönetmen</label><input id="fYonetmen"></div><div class="field"><label>Senarist</label><input id="fSenarist"></div>
 <div class="field"><label>Yapımcı</label><input id="fYapimci"></div><div class="field"><label>Yapım markası</label><input id="fYapim" value="ZAMAN PERDESİ FİLM"></div>
 <div class="field"><label>Yapım şirketi</label><input id="fYapimSirketi" value="ZAMAN PERDESİ PRODÜKSİYON"></div><div class="field"><label>Ülke</label><input id="fUlke" value="Türkiye"></div>
 <div class="field"><label>Görüntü yönetmeni</label><input id="fGoruntu"></div><div class="field"><label>Kurgu</label><input id="fKurgu"></div>
@@ -422,41 +422,23 @@ async function remove(id){if(!confirm("Film kaydı silinsin mi?"))return;try{awa
 async function uploadPosterToImageKit(currentUrl){
  const file=$("posterFile").files?.[0];
  if(!file)return currentUrl||"";
- if(file.size>15*1024*1024)throw Error("Afiş dosyası 15 MB sınırını aşıyor.");
+ if(file.size>4*1024*1024)throw Error("Afiş dosyası 4 MB sınırını aşıyor. Daha küçük bir görsel seçin.");
  if(!/^image\/(jpeg|png|webp|avif)$/.test(file.type))throw Error("Afiş JPG, PNG, WEBP veya AVIF olmalı.");
  const safeName=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_");
  const filmId=$("filmId").value||("new-"+Date.now());
  const idToken=await currentUser.getIdToken(true);
- let authResponse;
- try{
-  authResponse=await fetch("/api/imagekit-auth",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},body:JSON.stringify({})});
- }catch(networkError){
-  throw Error("AŞAMA 1/2 — Vercel yetkilendirme sunucusuna bağlanılamadı. İnternet bağlantısını kontrol edip tekrar deneyin. Teknik ayrıntı: "+(networkError?.message||"Ağ isteği başarısız"));
- }
- const auth=await authResponse.json().catch(()=>({}));
- if(!authResponse.ok){
-  const detail=auth.error||"Sunucu yükleme yetkisi oluşturamadı.";
-  throw Error(detail+" [Kod: "+(auth.code||authResponse.status)+"]");
- }
- const data=new FormData();
- data.append("file",file);
- data.append("fileName","poster-"+Date.now()+"-"+safeName);
- data.append("folder","/films/"+filmId);
- data.append("useUniqueFileName","true");
- data.append("publicKey",auth.publicKey);
- data.append("token",auth.token);
- data.append("expire",String(auth.expire));
- data.append("signature",auth.signature);
+ $("uploadProgress").textContent="Afiş güvenli sunucu üzerinden ImageKit'e yükleniyor…";
  let response;
  try{
-  response=await fetch("https://upload.imagekit.io/api/v1/files/upload",{method:"POST",body:data});
+  response=await fetch("/api/imagekit-upload",{method:"POST",headers:{"Authorization":"Bearer "+idToken,"Content-Type":file.type,"X-File-Name":safeName,"X-File-Folder":"/films/"+filmId},body:file});
  }catch(networkError){
-  throw Error("AŞAMA 2/2 — Vercel yetkilendirmesi alındı ancak ImageKit'e görsel gönderilemedi. İnternet bağlantısını veya ImageKit erişimini kontrol edin. Teknik ayrıntı: "+(networkError?.message||"Ağ isteği başarısız"));
+  throw Error("Vercel yükleme sunucusuna bağlanılamadı. İnternet bağlantısını kontrol edin. Teknik ayrıntı: "+(networkError?.message||"Ağ isteği başarısız"));
  }
  const result=await response.json().catch(()=>({}));
- if(!response.ok)throw Error(result.message||"ImageKit afiş yüklemesi başarısız ("+response.status+").");
+ if(!response.ok)throw Error((result.error||"Sunucu tarafı afiş yüklemesi başarısız.")+" [Kod: "+(result.code||response.status)+"]");
+ if(!result.url)throw Error("ImageKit yüklemesi tamamlandı ancak görsel bağlantısı dönmedi.");
  $("uploadProgress").textContent="Afiş ImageKit'e yüklendi.";
- return result.url||"";
+ return result.url;
 }
 $("posterFile").addEventListener("change",e=>{
  const file=e.target.files?.[0];
