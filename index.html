@@ -427,7 +427,16 @@ async function uploadPosterToImageKit(currentUrl){
  const safeName=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_");
  const filmId=$("filmId").value||("new-"+Date.now());
  const idToken=await currentUser.getIdToken(true);
- $("uploadProgress").textContent="Afiş güvenli sunucu üzerinden ImageKit'e yükleniyor…";
+ $("uploadProgress").textContent="Yükleme sunucusu bağlantısı test ediliyor…";
+ try{
+  const ping=await fetch("/api/imagekit-ping",{method:"POST",headers:{"Authorization":"Bearer "+idToken,"Content-Type":"application/json"},body:"{}"});
+  if(!ping.ok)throw Error("HTTP "+ping.status);
+  const pingResult=await ping.json().catch(()=>({}));
+  if(!pingResult.ok)throw Error("Sunucu test yanıtı geçersiz.");
+ }catch(networkError){
+  throw Error("Vercel sunucusuna POST bağlantı testi başarısız. Bu hata ImageKit'ten önce oluşuyor. Teknik ayrıntı: "+(networkError?.message||"Failed to fetch"));
+ }
+ $("uploadProgress").textContent="Bağlantı tamam. Afiş güvenli sunucu üzerinden ImageKit'e yükleniyor…";
  let response;
  try{
   response=await fetch("/api/imagekit-upload",{method:"POST",headers:{"Authorization":"Bearer "+idToken,"Content-Type":file.type,"X-File-Name":safeName,"X-File-Folder":"/films/"+filmId},body:file});
