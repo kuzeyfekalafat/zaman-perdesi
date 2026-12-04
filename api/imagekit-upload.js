@@ -1,10 +1,6 @@
 const ADMIN_EMAIL = "zamanperdesifilm@gmail.com";
 const MAX_FILE_BYTES = 4 * 1024 * 1024;
 
-module.exports.config = {
-  api: { bodyParser: false }
-};
-
 async function readBody(req) {
   const chunks = [];
   let size = 0;
@@ -93,3 +89,5 @@ module.exports = async function handler(req, res) {
     });
   }
 };
+
+module.exports.config = { api: { bodyParser: false } };
