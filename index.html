@@ -216,6 +216,19 @@ footer{padding:50px 0 32px;border-top:1px solid var(--line);background:#07080b}.
  .player-placeholder small{font-size:11px}
 }
 
+/* Long-form film story and complete production credits */
+.detail-act-flow,.detail-credits{margin-top:42px}
+.detail-act-flow>h2,.detail-credits>h2{font:500 clamp(30px,5vw,48px)/1.08 Georgia,serif;margin:10px 0 24px;color:#f4ead5}
+.act-card{padding:clamp(20px,3vw,32px);margin:14px 0;border:1px solid #d9b96f35;background:linear-gradient(145deg,#151a27,#0c1019);box-shadow:inset 3px 0 0 #d9b96f}
+.act-card h3{margin:0 0 14px;color:#f2dfb2;font:500 clamp(18px,2.4vw,23px) Georgia,serif}
+.act-card h3 span{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:8px;border:1px solid #d9b96f88;color:#d9b96f;font:12px Arial,sans-serif}
+.act-card p{margin:0;color:#c9cbd2;font-size:15px;line-height:1.9;white-space:pre-line}
+.detail-theme{margin-top:22px;color:#c9bd9d}
+.credit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.credit-item{padding:17px 0;border-top:1px solid #ffffff20;min-width:0}
+.credit-item small{display:block;margin-bottom:7px;color:#aaa9ad;font-size:12px}
+.credit-item b{display:block;color:#f0eee8;font-size:15px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-line}
+@media(max-width:600px){.act-card{padding:19px 16px}.act-card p{font-size:14px;line-height:1.85}.credit-grid{grid-template-columns:1fr}.credit-item{padding:13px 0}}
 </style>
 </head>
 <body>
@@ -285,7 +298,18 @@ footer{padding:50px 0 32px;border-top:1px solid var(--line);background:#07080b}.
     </div>
   </section>
 </div>
-<div class="overlay" id="adminOverlay"><div class="dialog"><button class="close" data-close="adminOverlay">×</button><h2 style="font:28px Georgia,serif">Stüdyo yönetimi</h2><div id="adminLogin"><p class="detail-copy">Yönetici hesabınla giriş yap.</p><div class="field"><label>E-posta</label><input id="adminEmail" type="email"></div><div class="field"><label>Şifre</label><input id="adminPassword" type="password"></div><button class="btn primary" id="adminLoginSubmit">Yönetici girişi</button></div><div id="adminPanel" hidden><div style="display:flex;gap:8px;margin-bottom:16px"><button class="btn primary" id="newFilmBtn">+ Yeni film</button><button class="btn" id="adminLogout">Çıkış</button></div><form id="filmForm" hidden><input type="hidden" id="filmId"><div class="form-grid"><div class="field"><label>Film adı *</label><input id="fAd" required></div><div class="field"><label>Tür / kategoriler</label><input id="fTur"></div><div class="field"><label>Yayın yılı</label><input id="fYil"></div><div class="field"><label>Süre</label><input id="fSure"></div><div class="field"><label>Durum</label><select id="fStatus"><option>Planlandı</option><option>Yakında</option><option>Yayında</option><option>Yapım aşamasında</option></select></div><div class="field"><label>Evren / koleksiyon</label><input id="fUniverse" placeholder="VANGUARD / Bağımsız"></div><div class="field"><label>Kahraman / karakter</label><input id="fCharacter"></div><div class="field"><label>Öne çıkarılsın mı?</label><select id="fFeatured"><option value="false">Hayır</option><option value="true">Evet</option></select></div><div class="field wide"><label>Afiş görseli bağlantısı</label><input id="fPoster" type="url"></div><div class="field wide"><label>Film konusu</label><textarea id="fKonu"></textarea></div><div class="field"><label>Fragman bağlantısı</label><input id="fTrailer" type="url"></div><div class="field"><label>Film video bağlantısı</label><input id="fWatch" type="url"></div><div class="field"><label>Yönetmen</label><input id="fYonetmen"></div><div class="field"><label>Senarist</label><input id="fSenarist"></div></div><button class="btn primary" type="submit">Kaydet</button> <button class="btn" type="button" id="cancelFilm">Vazgeç</button></form><div class="admin-list" id="adminFilmList"></div></div></div></div>
+<div class="overlay" id="adminOverlay"><div class="dialog"><button class="close" data-close="adminOverlay">×</button><h2 style="font:28px Georgia,serif">Stüdyo yönetimi</h2><div id="adminLogin"><p class="detail-copy">Yönetici hesabınla giriş yap.</p><div class="field"><label>E-posta</label><input id="adminEmail" type="email"></div><div class="field"><label>Şifre</label><input id="adminPassword" type="password"></div><button class="btn primary" id="adminLoginSubmit">Yönetici girişi</button></div><div id="adminPanel" hidden><div style="display:flex;gap:8px;margin-bottom:16px"><button class="btn primary" id="newFilmBtn">+ Yeni film</button><button class="btn" id="adminLogout">Çıkış</button></div><form id="filmForm" hidden><input type="hidden" id="filmId"><div class="form-grid"><div class="field"><label>Film adı *</label><input id="fAd" required></div><div class="field"><label>Tür / kategoriler</label><input id="fTur"></div><div class="field"><label>Yayın yılı</label><input id="fYil"></div><div class="field"><label>Süre</label><input id="fSure"></div><div class="field"><label>Durum</label><select id="fStatus"><option>Planlandı</option><option>Yakında</option><option>Yayında</option><option>Yapım aşamasında</option></select></div><div class="field"><label>Evren / koleksiyon</label><input id="fUniverse" placeholder="VANGUARD / Bağımsız"></div><div class="field"><label>Kahraman / karakter</label><input id="fCharacter"></div><div class="field"><label>Öne çıkarılsın mı?</label><select id="fFeatured"><option value="false">Hayır</option><option value="true">Evet</option></select></div><div class="field wide"><label>Afiş görseli bağlantısı</label><input id="fPoster" type="url"></div><div class="field wide"><label>Film konusu</label><textarea id="fKonu"></textarea></div><div class="field"><label>Fragman bağlantısı</label><input id="fTrailer" type="url"></div><div class="field"><label>Film video bağlantısı</label><input id="fWatch" type="url"></div><div class="field"><label>Yönetmen</label><input id="fYonetmen"></div><div class="field"><label>Senarist</label><input id="fSenarist"></div>
+<div class="field"><label>Yapımcı</label><input id="fYapimci"></div><div class="field"><label>Yapım</label><input id="fYapim" value="ZAMAN PERDESİ FİLM"></div>
+<div class="field"><label>Yapım şirketi</label><input id="fYapimSirketi" value="ZAMAN PERDESİ PRODÜKSİYON"></div><div class="field"><label>Ülke</label><input id="fUlke" value="Türkiye"></div>
+<div class="field"><label>Görüntü yönetmeni</label><input id="fGoruntu"></div><div class="field"><label>Kurgu</label><input id="fKurgu"></div>
+<div class="field"><label>Müzik</label><input id="fMuzik"></div><div class="field"><label>Ses tasarımı</label><input id="fSes"></div>
+<div class="field"><label>Görsel efektler</label><input id="fEfekt"></div><div class="field"><label>Web sitesi</label><input id="fWebSite" value="zamanperdesifilm.com.tr"></div>
+<div class="field wide"><label>Oyuncular</label><input id="fOyuncular" placeholder="Oyuncu adlarını virgülle ayır"></div>
+<div class="field wide"><label>Filmin teması</label><input id="fTema" placeholder="Hafıza, ihanet, adalet..."></div>
+<div class="field wide"><label>3 Perde Uzun Akışı — 1. Perde (Serim / Giriş)</label><textarea id="fPerde1" rows="5" placeholder="Açılış, karakterler ve olayın başlangıcı..."></textarea></div>
+<div class="field wide"><label>3 Perde Uzun Akışı — 2. Perde (Gelişme / Düğüm)</label><textarea id="fPerde2" rows="7" placeholder="Çatışmalar, gelişmeler ve dönüm noktaları..."></textarea></div>
+<div class="field wide"><label>3 Perde Uzun Akışı — 3. Perde (Çözüm / Final)</label><textarea id="fPerde3" rows="5" placeholder="Final yüzleşmesi ve hikâyenin çözümü..."></textarea></div>
+</div><button class="btn primary" type="submit">Kaydet</button> <button class="btn" type="button" id="cancelFilm">Vazgeç</button></form><div class="admin-list" id="adminFilmList"></div></div></div></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import{getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
@@ -336,8 +360,14 @@ function detail(id){
    '</div>'+
   '</section>'+
   '<div class="detail-content">'+
-   '<section class="detail-synopsis"><div class="detail-section-kicker">HİKÂYE</div><h2>Her hikâyenin ardında bir gerçek var.</h2><p>'+esc(f.konu||"Filmin konusu yakında açıklanacak.")+'</p></section>'+
-   '<section class="detail-credits"><div class="detail-section-kicker">YAPIM KÜNYESİ</div><h2>Filmin arkasındaki imzalar</h2><div class="credit-grid">'+credits.map(c=>'<div class="credit-item"><small>'+c[0]+'</small><b>'+esc(c[1])+'</b></div>').join("")+'</div></section>'+
+   '<section class="detail-synopsis"><div class="detail-section-kicker">HİKÂYE</div><h2>Her hikâyenin ardında bir gerçek var.</h2><p>'+esc(f.konu||"Filmin konusu yakında açıklanacak.")+'</p>'+(f.tema?'<p class="detail-theme"><b>Tema:</b> '+esc(f.tema)+'</p>':'')+'</section>'+
+   '<section class="detail-act-flow"><div class="detail-section-kicker">HİKÂYENİN TAM AKIŞI</div><h2>3 Perde Uzun Akışı</h2>'+
+    '<article class="act-card"><h3><span>01</span> 1. Perde — Serim / Giriş</h3><p>'+esc(f.perde1||"Bu bölümün uzun akışı henüz eklenmedi.")+'</p></article>'+
+    '<article class="act-card"><h3><span>02</span> 2. Perde — Gelişme / Düğüm</h3><p>'+esc(f.perde2||"Bu bölümün uzun akışı henüz eklenmedi.")+'</p></article>'+
+    '<article class="act-card"><h3><span>03</span> 3. Perde — Çözüm / Final</h3><p>'+esc(f.perde3||"Bu bölümün uzun akışı henüz eklenmedi.")+'</p></article></section>'+
+   '<section class="detail-credits"><div class="detail-section-kicker">YAPIM KÜNYESİ</div><h2>Filmin arkasındaki imzalar</h2><div class="credit-grid">'+
+    [['Yönetmen',f.yonetmen],['Senarist',f.senarist],['Yapımcı',f.yapimci],['Yapım',f.yapim||"ZAMAN PERDESİ FİLM"],['Yapım şirketi',f.yapimSirketi||"ZAMAN PERDESİ PRODÜKSİYON"],['Ülke',f.ulke||"Türkiye"],['Görüntü yönetmeni',f.goruntu],['Kurgu',f.kurgu],['Müzik',f.muzik],['Ses tasarımı',f.ses],['Görsel efektler',f.efekt],['Web sitesi',f.webSite||"zamanperdesifilm.com.tr"],['Oyuncular',f.oyuncular]].filter(c=>String(c[1]||"").trim()).map(c=>'<div class="credit-item"><small>'+c[0]+'</small><b>'+esc(c[1])+'</b></div>').join("")+
+    '</div></section>'+
    media+
   '</div>'+
  '</article>';
@@ -374,7 +404,7 @@ onAuthStateChanged(auth,u=>{currentUser=u;sync()});
 function updatePortalAuthUI(){const signedIn=!!currentUser;$("portalGuestGroup").hidden=signedIn;$("portalMemberGroup").hidden=!signedIn;$("portalGuestFoot").hidden=signedIn;if(signedIn){$("portalWelcome").textContent="👤 "+(currentUser.email||"Üye hesabı");$("portalMemberGroup").open=true}else{$("portalGuestGroup").open=false;$("portalMemberGroup").open=false}}
 function sync(){const ok=!!currentUser&&currentUser.email===ADMIN_EMAIL;$("adminLogin").hidden=ok;$("adminPanel").hidden=!ok;$("portalAdminGroup").hidden=!ok;updatePortalAuthUI();if(ok)adminList()}
 $("adminLogout").onclick=()=>signOut(auth);
-const fields={fAd:"ad",fTur:"tur",fYil:"yil",fSure:"sure",fStatus:"status",fUniverse:"universe",fCharacter:"character",fFeatured:"featured",fPoster:"afis",fKonu:"konu",fTrailer:"trailer",fWatch:"watchUrl",fYonetmen:"yonetmen",fSenarist:"senarist"};
+const fields={fAd:"ad",fTur:"tur",fYil:"yil",fSure:"sure",fStatus:"status",fUniverse:"universe",fCharacter:"character",fFeatured:"featured",fPoster:"afis",fKonu:"konu",fTrailer:"trailer",fWatch:"watchUrl",fYonetmen:"yonetmen",fSenarist:"senarist",fYapimci:"yapimci",fYapim:"yapim",fYapimSirketi:"yapimSirketi",fUlke:"ulke",fGoruntu:"goruntu",fKurgu:"kurgu",fMuzik:"muzik",fSes:"ses",fEfekt:"efekt",fWebSite:"webSite",fOyuncular:"oyuncular",fTema:"tema",fPerde1:"perde1",fPerde2:"perde2",fPerde3:"perde3"};
 function adminList(){$("adminFilmList").innerHTML=films.map(f=>'<div><b>'+esc(f.ad)+'</b><p class="detail-copy">'+esc(f.status||"")+'</p><button class="btn" data-edit="'+esc(f.id)+'">Düzenle</button> <button class="btn" data-del="'+esc(f.id)+'">Sil</button></div>').join("");$("adminFilmList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>edit(b.dataset.edit));$("adminFilmList").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>remove(b.dataset.del))}
 function reset(){$("filmForm").reset();$("filmId").value="";$("filmForm").hidden=true}
 function edit(id){const f=films.find(x=>x.id===id);reset();$("filmId").value=id;Object.entries(fields).forEach(([el,k])=>$(el).value=k==="featured"?String(f[k]===true):f[k]||"");$("filmForm").hidden=false}
