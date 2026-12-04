@@ -199,7 +199,7 @@ import{initializeApp}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-app
 import{getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 import{getFirestore,collection,addDoc,getDocs,doc,updateDoc,deleteDoc}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyBqhatIKXnwZu67OS14BdWofFt6yNnWFP0",authDomain:"zamanperdesifilm-db723.firebaseapp.com",projectId:"zamanperdesifilm-db723",storageBucket:"zamanperdesifilm-db723.firebasestorage.app",messagingSenderId:"898941371069",appId:"1:898941371069:web:bbf45cca7d3ca68ac92dd4"};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),ADMIN_EMAIL="kuzeyfe198634@gmail.com";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),ADMIN_EMAIL="zamanperdesifilm@gmail.com";
 let films=[],currentUser=null,registerMode=false,activeFilter="Tümü";
 const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),show=id=>$(id).style.display="flex",hide=id=>$(id).style.display="none";
 window.addEventListener("scroll",()=> $("header").classList.toggle("scrolled",scrollY>30));
