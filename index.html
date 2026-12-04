@@ -426,7 +426,8 @@ async function uploadPosterToImageKit(currentUrl){
  if(!/^image\/(jpeg|png|webp|avif)$/.test(file.type))throw Error("Afiş JPG, PNG, WEBP veya AVIF olmalı.");
  const safeName=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_");
  const filmId=$("filmId").value||("new-"+Date.now());
- const authResponse=await fetch("/api/imagekit-auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({})});
+ const idToken=await currentUser.getIdToken();
+ const authResponse=await fetch("/api/imagekit-auth",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},body:JSON.stringify({})});
  if(!authResponse.ok)throw Error("ImageKit güvenli bağlantısı hazırlanamadı ("+authResponse.status+").");
  const auth=await authResponse.json();
  const data=new FormData();
