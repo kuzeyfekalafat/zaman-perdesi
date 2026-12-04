@@ -299,7 +299,7 @@ footer{padding:50px 0 32px;border-top:1px solid var(--line);background:#07080b}.
     </div>
   </section>
 </div>
-<div class="overlay" id="adminOverlay"><div class="dialog"><button class="close" data-close="adminOverlay">×</button><h2 style="font:28px Georgia,serif">Stüdyo yönetimi</h2><div id="adminLogin"><p class="detail-copy">Yönetici hesabınla giriş yap.</p><div class="field"><label>E-posta</label><input id="adminEmail" type="email"></div><div class="field"><label>Şifre</label><input id="adminPassword" type="password"></div><button class="btn primary" id="adminLoginSubmit">Yönetici girişi</button></div><div id="adminPanel" hidden><div style="display:flex;gap:8px;margin-bottom:16px"><button class="btn primary" id="newFilmBtn">+ Yeni film</button><button class="btn" id="adminLogout">Çıkış</button></div><form id="filmForm" hidden><input type="hidden" id="filmId"><div class="form-grid"><div class="field"><label>Film adı *</label><input id="fAd" required></div><div class="field"><label>Tür / kategoriler</label><input id="fTur"></div><div class="field"><label>Yayın yılı</label><input id="fYil"></div><div class="field"><label>Süre</label><input id="fSure"></div><div class="field"><label>Durum</label><select id="fStatus"><option>Planlandı</option><option>Yakında</option><option>Yayında</option><option>Yapım aşamasında</option></select></div><div class="field"><label>Evren / koleksiyon</label><input id="fUniverse" placeholder="VANGUARD / Bağımsız"></div><div class="field"><label>Kahraman / karakter</label><input id="fCharacter"></div><div class="field"><label>Öne çıkarılsın mı?</label><select id="fFeatured"><option value="false">Hayır</option><option value="true">Evet</option></select></div><div class="field wide"><label>Afiş görseli — dosya seç</label><input id="posterFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif"><small class="upload-note" id="posterFileName">JPG, PNG, WEBP veya AVIF · En fazla 15 MB</small><label>İsteğe bağlı görsel bağlantısı</label><input id="fPoster" type="url" placeholder="Dosya yerine bağlantı kullanmak istersen"></div><div class="field wide"><label>Film konusu</label><textarea id="fKonu"></textarea></div><div class="field"><label>Fragman — video dosyası seç</label><input id="trailerFile" type="file" accept="video/mp4,video/webm,video/quicktime"><small class="upload-note" id="trailerFileName">MP4, WEBM veya MOV · Büyük dosyalarda yükleme sürebilir</small><label>İsteğe bağlı fragman bağlantısı</label><input id="fTrailer" type="url" placeholder="YouTube veya video bağlantısı"></div><div class="field"><label>Film — video dosyası seç</label><input id="movieFile" type="file" accept="video/mp4,video/webm,video/quicktime"><small class="upload-note" id="movieFileName">MP4, WEBM veya MOV · Uzun metraj dosyaları yüksek depolama alanı gerektirir</small><label>İsteğe bağlı film bağlantısı</label><input id="fWatch" type="url" placeholder="Video bağlantısı"></div><div class="field wide"><div id="uploadProgress" class="upload-note" role="status" aria-live="polite"></div></div><div class="field"><label>Yönetmen</label><input id="fYonetmen"></div><div class="field"><label>Senarist</label><input id="fSenarist"></div>
+<div class="overlay" id="adminOverlay"><div class="dialog"><button class="close" data-close="adminOverlay">×</button><h2 style="font:28px Georgia,serif">Stüdyo yönetimi</h2><div id="adminLogin"><p class="detail-copy">Yönetici hesabınla giriş yap.</p><div class="field"><label>E-posta</label><input id="adminEmail" type="email"></div><div class="field"><label>Şifre</label><input id="adminPassword" type="password"></div><button class="btn primary" id="adminLoginSubmit">Yönetici girişi</button></div><div id="adminPanel" hidden><div style="display:flex;gap:8px;margin-bottom:16px"><button class="btn primary" id="newFilmBtn">+ Yeni film</button><button class="btn" id="adminLogout">Çıkış</button></div><form id="filmForm" hidden><input type="hidden" id="filmId"><div class="form-grid"><div class="field"><label>Film adı *</label><input id="fAd" required></div><div class="field"><label>Tür / kategoriler</label><input id="fTur"></div><div class="field"><label>Yayın yılı</label><input id="fYil"></div><div class="field"><label>Süre</label><input id="fSure"></div><div class="field"><label>Durum</label><select id="fStatus"><option>Planlandı</option><option>Yakında</option><option>Yayında</option><option>Yapım aşamasında</option></select></div><div class="field"><label>Evren / koleksiyon</label><input id="fUniverse" placeholder="VANGUARD / Bağımsız"></div><div class="field"><label>Kahraman / karakter</label><input id="fCharacter"></div><div class="field"><label>Öne çıkarılsın mı?</label><select id="fFeatured"><option value="false">Hayır</option><option value="true">Evet</option></select></div><div class="field wide"><label>Afiş görseli — dosya seç</label><input id="posterFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif"><small class="upload-note" id="posterFileName">JPG, PNG, WEBP veya AVIF · En fazla 15 MB</small><label>İsteğe bağlı görsel bağlantısı</label><input id="fPoster" type="url" placeholder="Dosya yerine bağlantı kullanmak istersen"></div><div class="field wide"><label>Film konusu</label><textarea id="fKonu"></textarea></div><div class="field"><label>Fragman — YouTube bağlantısı</label><input id="fTrailer" type="url" placeholder="https://www.youtube.com/watch?v=..."></div><div class="field"><label>Uzun metraj film — YouTube bağlantısı</label><input id="fWatch" type="url" placeholder="https://www.youtube.com/watch?v=..."></div><div class="field wide"><div id="uploadProgress" class="upload-note" role="status" aria-live="polite"></div></div><div class="field"><label>Yönetmen</label><input id="fYonetmen"></div><div class="field"><label>Senarist</label><input id="fSenarist"></div>
 <div class="field"><label>Yapımcı</label><input id="fYapimci"></div><div class="field"><label>Yapım markası</label><input id="fYapim" value="ZAMAN PERDESİ FİLM"></div>
 <div class="field"><label>Yapım şirketi</label><input id="fYapimSirketi" value="ZAMAN PERDESİ PRODÜKSİYON"></div><div class="field"><label>Ülke</label><input id="fUlke" value="Türkiye"></div>
 <div class="field"><label>Görüntü yönetmeni</label><input id="fGoruntu"></div><div class="field"><label>Kurgu</label><input id="fKurgu"></div>
@@ -340,11 +340,17 @@ function render(){
 async function load(){try{const s=await getDocs(collection(db,"films"));films=s.docs.map(d=>({id:d.id,...d.data()}));render();adminList()}catch(e){$("featuredShelf").innerHTML='<div class="empty">Film arşivine şu anda ulaşılamıyor. Bağlantı ve veritabanı kuralları kontrol edilmeli.</div>';console.error(e)}}
 function detail(id){
  const f=films.find(x=>x.id===id);if(!f)return;
+ const movieEmbed=youtubeEmbed(f.watchUrl);
+ const trailerEmbed=youtubeEmbed(f.trailer);
  const media=f.status==="Yayında"&&f.watchUrl
-  ? '<section class="cinema-player"><div class="detail-section-kicker">SİNEMA EKRANI</div><div class="player"><video controls playsinline preload="metadata" src="'+esc(f.watchUrl)+'"></video></div></section>'
+  ? (movieEmbed
+    ? '<section class="cinema-player"><div class="detail-section-kicker">SİNEMA EKRANI</div><div class="player"><iframe src="'+movieEmbed+'" title="'+esc(f.ad)+' — filmi izle" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></section>'
+    : '<section class="cinema-player"><div class="detail-section-kicker">SİNEMA EKRANI</div><div class="player"><p>YouTube bağlantısı geçerli görünmüyor. Yönetim panelinden kontrol et.</p></div></section>')
   : f.trailer
-   ? '<section class="cinema-player"><div class="detail-section-kicker">RESMİ FRAGMAN</div><div class="player"><a class="btn primary" target="_blank" rel="noopener" href="'+esc(f.trailer)+'">Fragmanı izle <span>↗</span></a></div></section>'
-   : '<section class="cinema-player"><div class="detail-section-kicker">SİNEMA EKRANI</div><div class="player"><div class="player-placeholder"><span>▶</span><b>Fragman ve film yayını hazırlanıyor</b><small>Yayın bilgisi eklendiğinde bu alandan izleyebilirsin.</small></div></div></section>';
+   ? (trailerEmbed
+     ? '<section class="cinema-player"><div class="detail-section-kicker">RESMİ FRAGMAN</div><div class="player"><iframe src="'+trailerEmbed+'" title="'+esc(f.ad)+' — resmi fragman" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></section>'
+     : '<section class="cinema-player"><div class="detail-section-kicker">RESMİ FRAGMAN</div><div class="player"><p>YouTube fragman bağlantısı geçerli görünmüyor.</p></div></section>')
+   : '<section class="cinema-player"><div class="detail-section-kicker">SİNEMA EKRANI</div><div class="player"><div class="player-placeholder"><span>▶</span><b>Fragman ve film yayını hazırlanıyor</b><small>Yayın bilgisi eklendiğinde bu alandan izleyebilirsin.</small></div></div></section>'
  const credits=[["Yönetmen",f.yonetmen||"Açıklanacak"],["Senarist",f.senarist||"Açıklanacak"],["Yapım","ZAMAN PERDESİ FİLM"],["Yapım şirketi","ZAMAN PERDESİ PRODÜKSİYON"]];
  $("detailBody").innerHTML=
  '<article class="film-detail-premium">'+
@@ -413,38 +419,54 @@ function edit(id){const f=films.find(x=>x.id===id);reset();$("filmId").value=id;
 $("newFilmBtn").onclick=()=>{$("filmForm").hidden=false;reset();$("filmForm").hidden=false};
 $("cancelFilm").onclick=reset;
 async function remove(id){if(!confirm("Film kaydı silinsin mi?"))return;try{await deleteDoc(doc(db,"films",id));await load()}catch(e){alert(e.message)}}
-async function uploadFilmFile(inputId,kind,currentUrl){
- const file=$(inputId).files?.[0];if(!file)return currentUrl||"";
- const limits={poster:15*1024*1024,trailerasync function uploadFilmFile(inputId,kind,currentUrl){
- const file=$(inputId).files?.[0];if(!file)return currentUrl||"";
- const limits={poster:15*1024*1024,trailer:500*1024*1024,movie:5*1024*1024*1024};
- if(file.size>limits[kind])throw Error(kind==="poster"?"Afiş dosyası 15 MB sınırını aşıyor.":kind==="trailer"?"Fragman dosyası 500 MB sınırını aşıyor.":"Film dosyası 5 GB sınırını aşıyor.");
- const allowed=kind==="poster"?/^image\/(jpeg|png|webp|avif)$/:/^video\/(mp4|webm|quicktime)$/;
- if(!allowed.test(file.type))throw Error("Bu dosya türü desteklenmiyor: "+file.name);
+async function uploadPosterToImageKit(currentUrl){
+ const file=$("posterFile").files?.[0];
+ if(!file)return currentUrl||"";
+ if(file.size>15*1024*1024)throw Error("Afiş dosyası 15 MB sınırını aşıyor.");
+ if(!/^image\/(jpeg|png|webp|avif)$/.test(file.type))throw Error("Afiş JPG, PNG, WEBP veya AVIF olmalı.");
  const safeName=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_");
  const filmId=$("filmId").value||("new-"+Date.now());
  const authResponse=await fetch("/api/imagekit-auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({})});
  if(!authResponse.ok)throw Error("ImageKit güvenli bağlantısı hazırlanamadı ("+authResponse.status+").");
  const auth=await authResponse.json();
- const data=new FormData();data.append("file",file);data.append("fileName",kind+"-"+Date.now()+"-"+safeName);
- data.append("folder","/films/"+filmId);data.append("useUniqueFileName","true");
- data.append("publicKey",auth.publicKey);data.append("token",auth.token);data.append("expire",String(auth.expire));data.append("signature",auth.signature);
+ const data=new FormData();
+ data.append("file",file);
+ data.append("fileName","poster-"+Date.now()+"-"+safeName);
+ data.append("folder","/films/"+filmId);
+ data.append("useUniqueFileName","true");
+ data.append("publicKey",auth.publicKey);
+ data.append("token",auth.token);
+ data.append("expire",String(auth.expire));
+ data.append("signature",auth.signature);
  const response=await fetch("https://upload.imagekit.io/api/v1/files/upload",{method:"POST",body:data});
  const result=await response.json().catch(()=>({}));
- if(!response.ok)throw Error(result.message||"ImageKit dosya yüklemesi başarısız ("+response.status+").");
- $("uploadProgress").textContent=kind+" ImageKit'e yüklendi.";return result.url||"";
-}:id==="trailerFile"?"trailerFileName":"movieFileName");
- target.textContent=file?file.name+" · "+(file.size/1024/1024).toFixed(1)+" MB":"Henüz dosya seçilmedi.";
-}));
+ if(!response.ok)throw Error(result.message||"ImageKit afiş yüklemesi başarısız ("+response.status+").");
+ $("uploadProgress").textContent="Afiş ImageKit'e yüklendi.";
+ return result.url||"";
+}
+$("posterFile").addEventListener("change",e=>{
+ const file=e.target.files?.[0];
+ $("posterFileName").textContent=file?file.name+" · "+(file.size/1024/1024).toFixed(1)+" MB":"Henüz dosya seçilmedi.";
+});
+function youtubeEmbed(url){
+ try{
+  const u=new URL(String(url||"").trim());
+  let id="";
+  if(u.hostname==="youtu.be")id=u.pathname.split("/").filter(Boolean)[0]||"";
+  else if(/(^|\.)youtube\.com$/.test(u.hostname)){
+   if(u.pathname==="/watch")id=u.searchParams.get("v")||"";
+   else if(/^\/(embed|shorts|live)\//.test(u.pathname))id=u.pathname.split("/")[2]||"";
+  }
+  return /^[A-Za-z0-9_-]{11}$/.test(id)?"https://www.youtube-nocookie.com/embed/"+id:null;
+ }catch(_){return null}
+}
 $("filmForm").onsubmit=async e=>{e.preventDefault();if(!currentUser||currentUser.email!==ADMIN_EMAIL)return alert("Yönetici girişi gerekli.");try{
  const d={};Object.entries(fields).forEach(([el,k])=>d[k]=k==="featured"?$(el).value==="true":$(el).value.trim());
- $("uploadProgress").textContent="Dosyalar hazırlanıyor…";
- d.afis=await uploadFilmFile("posterFile","poster",d.afis);
- d.trailer=await uploadFilmFile("trailerFile","trailer",d.trailer);
- d.watchUrl=await uploadFilmFile("movieFile","movie",d.watchUrl);
+ $("uploadProgress").textContent="Afiş hazırlanıyor…";
+ d.afis=await uploadPosterToImageKit(d.afis);
  const id=$("filmId").value;if(id)await updateDoc(doc(db,"films",id),d);else await addDoc(collection(db,"films"),d);
- reset();await load();alert("Film ve medya bilgileri kaydedildi.");
- }catch(err){$("uploadProgress").textContent="Yükleme/kaydetme hatası: "+err.message;alert("Kaydetme başarısız: "+err.message)}};
+ reset();await load();alert("Film bilgileri ve afiş kaydedildi.");
+ }catch(err){$("uploadProgress").textContent="Kaydetme hatası: "+err.message;alert("Kaydetme başarısız: "+err.message)}};
 /* Portal menu behavior */
 const portalDrawer=$("portalDrawer"),portalShade=$("portalShade");
 function openPortal(){portalDrawer.classList.add("open");portalShade.classList.add("open");portalDrawer.setAttribute("aria-hidden","false");document.body.classList.add("portal-open")}
