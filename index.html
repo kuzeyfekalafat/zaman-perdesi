@@ -158,6 +158,64 @@ footer{padding:50px 0 32px;border-top:1px solid var(--line);background:#07080b}.
   #detailOverlay .close{top:12px;right:16px;z-index:3}
 }
 
+
+/* Premium film detail experience — redesigned independently from the old archive modal */
+#detailOverlay{padding:0;align-items:stretch;justify-content:center;background:#030408f5;backdrop-filter:blur(16px)}
+#detailOverlay .dialog{width:min(1180px,100%);max-height:100dvh;height:100dvh;overflow:auto;padding:0;border:0;background:#090b11;box-shadow:0 0 100px #000;scrollbar-width:thin;scrollbar-color:#806b43 #10131b}
+.film-detail-premium{min-height:100%;background:linear-gradient(180deg,#0c1019,#090b11 58%)}
+.detail-hero{min-height:470px;position:relative;display:flex;align-items:end;overflow:hidden;border-bottom:1px solid #d9b96f38}
+.detail-backdrop{position:absolute;inset:0;background-color:#121722;background-size:cover;background-position:center 30%;filter:saturate(.72)}
+.detail-backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090b11 0%,#090b11a8 38%,#090b1155 100%),linear-gradient(90deg,#090b11e8,transparent 90%)}
+.detail-close{position:fixed;z-index:5;right:22px;top:18px;width:46px;height:46px;border:1px solid #ffffff55;border-radius:50%;background:#080a10c9;font-size:30px}
+.detail-hero-inner{position:relative;z-index:1;width:min(1040px,calc(100% - 64px));margin:0 auto;padding:110px 0 42px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:38px;align-items:end}
+.detail-poster-frame{width:100%;aspect-ratio:2/3;border:1px solid #d9b96f88;box-shadow:0 20px 55px #000b;overflow:hidden;background:#141821}
+.detail-poster-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.detail-heading .eyebrow{font-size:10px;letter-spacing:4px}
+.detail-universe{margin-top:22px;color:var(--gold);font-size:10px;letter-spacing:3px;text-transform:uppercase}
+.detail-heading h1{font:500 clamp(38px,6vw,72px)/.98 Georgia,serif;letter-spacing:-1.5px;margin:12px 0 22px;max-width:760px}
+.detail-meta,.detail-genres{display:flex;flex-wrap:wrap;gap:9px}
+.detail-meta span,.detail-genres{border:1px solid #d9b96f66;background:#111722c9;color:#e8d9b5;padding:9px 12px;font-size:10px;letter-spacing:1.3px;text-transform:uppercase}
+.detail-genres{display:inline-flex;margin-top:10px;color:#c8cbd3;border-color:#ffffff28;text-transform:none;letter-spacing:.4px}
+.detail-content{width:min(900px,calc(100% - 64px));margin:0 auto;padding:52px 0 70px}
+.detail-section-kicker{color:var(--gold);font-size:10px;letter-spacing:3px;text-transform:uppercase}
+.detail-synopsis h2,.detail-credits h2{font:500 clamp(27px,4vw,40px)/1.1 Georgia,serif;margin:12px 0 20px;color:#f4f0e8}
+.detail-synopsis p{max-width:780px;color:#c6c7cc;font-size:16px;line-height:1.95;white-space:pre-line}
+.detail-credits{margin-top:52px;padding:28px;border:1px solid #ffffff20;background:linear-gradient(130deg,#151b28,#0e121b)}
+.credit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.credit-item{padding:16px 0;border-top:1px solid #ffffff18;display:flex;flex-direction:column;gap:5px}
+.credit-item small{color:#8f96a4;font-size:11px}
+.credit-item b{color:#f0eee8;font-size:15px;font-weight:600}
+.cinema-player{margin-top:52px}
+.cinema-player .player{aspect-ratio:16/9;margin-top:17px;border:1px solid #d9b96f35;background:radial-gradient(ellipse at center,#1a2130,#05070b 72%)}
+.player-placeholder{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:24px}
+.player-placeholder span{width:54px;height:54px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:20px;padding-left:3px}
+.player-placeholder b{color:#e9e5dc;font:20px Georgia,serif}
+.player-placeholder small{color:#9297a2;font-size:12px}
+@media(max-width:700px){
+ #detailOverlay{padding:0}
+ #detailOverlay .dialog{width:100%;max-height:100dvh;height:100dvh}
+ .detail-hero{min-height:0;padding-top:0}
+ .detail-close{position:absolute;right:14px;top:14px;width:40px;height:40px}
+ .detail-hero-inner{width:calc(100% - 34px);padding:78px 0 27px;grid-template-columns:112px minmax(0,1fr);gap:17px;align-items:center}
+ .detail-poster-frame{width:112px}
+ .detail-heading .eyebrow{font-size:8px;letter-spacing:1.8px}
+ .detail-universe{font-size:8px;letter-spacing:1.4px;margin-top:13px}
+ .detail-heading h1{font-size:clamp(25px,7vw,34px);line-height:1.04;letter-spacing:-.5px;margin:9px 0 13px;overflow-wrap:anywhere}
+ .detail-meta{gap:5px}
+ .detail-meta span{padding:6px 7px;font-size:8px;letter-spacing:.5px}
+ .detail-genres{font-size:9px;padding:7px 8px;line-height:1.5}
+ .detail-content{width:calc(100% - 38px);padding:31px 0 48px}
+ .detail-synopsis h2,.detail-credits h2{font-size:27px}
+ .detail-synopsis p{font-size:14px;line-height:1.85}
+ .detail-credits{margin-top:35px;padding:19px 16px}
+ .credit-grid{grid-template-columns:1fr 1fr;gap:0 13px}
+ .credit-item b{font-size:12px;overflow-wrap:anywhere}
+ .credit-item small{font-size:10px}
+ .cinema-player{margin-top:35px}
+ .player-placeholder b{font-size:17px}
+ .player-placeholder small{font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -254,7 +312,37 @@ function render(){
  bindCards();
 }
 async function load(){try{const s=await getDocs(collection(db,"films"));films=s.docs.map(d=>({id:d.id,...d.data()}));render();adminList()}catch(e){$("featuredShelf").innerHTML='<div class="empty">Film arşivine şu anda ulaşılamıyor. Bağlantı ve veritabanı kuralları kontrol edilmeli.</div>';console.error(e)}}
-function detail(id){const f=films.find(x=>x.id===id);if(!f)return;const media=f.status==="Yayında"&&f.watchUrl?'<div class="player"><video controls playsinline preload="metadata" src="'+esc(f.watchUrl)+'"></video></div>':f.trailer?'<div class="player"><a class="btn primary" target="_blank" rel="noopener" href="'+esc(f.trailer)+'">Fragmanı izle ↗</a></div>':'<div class="player">Fragman veya film yayını henüz eklenmedi.</div>';$("detailBody").innerHTML='<div class="detail-layout"><div class="poster" style="aspect-ratio:2/3">'+poster(f)+'</div><div><div class="eyebrow">'+esc(f.universe||"ZAMAN PERDESİ EVRENİ")+'</div><h2 style="font:32px Georgia,serif;margin:10px 0">'+esc(f.ad)+'</h2><div class="tags"><span class="tag">'+esc(f.status||"Arşiv")+'</span><span class="tag">'+esc(f.tur||"Film")+'</span><span class="tag">'+esc(f.sure||"Süre açıklanacak")+'</span><span class="tag">'+esc(f.yil||"Yıl açıklanacak")+'</span></div><p class="detail-copy">'+esc(f.konu||"Filmin konusu yakında açıklanacak.")+'</p><p class="detail-copy">Yönetmen: '+esc(f.yonetmen||"Açıklanacak")+'<br>Senarist: '+esc(f.senarist||"Açıklanacak")+'<br>Yapım: ZAMAN PERDESİ FİLM<br>Yapım şirketi: ZAMAN PERDESİ PRODÜKSİYON</p></div></div>'+media;show("detailOverlay")}
+function detail(id){
+ const f=films.find(x=>x.id===id);if(!f)return;
+ const media=f.status==="Yayında"&&f.watchUrl
+  ? '<section class="cinema-player"><div class="detail-section-kicker">SİNEMA EKRANI</div><div class="player"><video controls playsinline preload="metadata" src="'+esc(f.watchUrl)+'"></video></div></section>'
+  : f.trailer
+   ? '<section class="cinema-player"><div class="detail-section-kicker">RESMİ FRAGMAN</div><div class="player"><a class="btn primary" target="_blank" rel="noopener" href="'+esc(f.trailer)+'">Fragmanı izle <span>↗</span></a></div></section>'
+   : '<section class="cinema-player"><div class="detail-section-kicker">SİNEMA EKRANI</div><div class="player"><div class="player-placeholder"><span>▶</span><b>Fragman ve film yayını hazırlanıyor</b><small>Yayın bilgisi eklendiğinde bu alandan izleyebilirsin.</small></div></div></section>';
+ const credits=[["Yönetmen",f.yonetmen||"Açıklanacak"],["Senarist",f.senarist||"Açıklanacak"],["Yapım","ZAMAN PERDESİ FİLM"],["Yapım şirketi","ZAMAN PERDESİ PRODÜKSİYON"]];
+ $("detailBody").innerHTML=
+ '<article class="film-detail-premium">'+
+  '<section class="detail-hero">'+
+   '<div class="detail-backdrop" style="'+(f.afis?'background-image:linear-gradient(90deg,#090b11f5 0%,#090b11d9 55%,#090b1170),url(\''+esc(f.afis)+'\')':'')+'"></div>'+
+   '<button class="close detail-close" data-close="detailOverlay" aria-label="Kapat">×</button>'+
+   '<div class="detail-hero-inner">'+
+    '<div class="detail-poster-frame">'+poster(f)+'</div>'+
+    '<div class="detail-heading"><div class="eyebrow">ZAMAN PERDESİ EVRENİ</div>'+
+     '<div class="detail-universe">'+esc(f.universe||"ÖZGÜN SİNEMA YAPIMI")+'</div>'+
+     '<h1>'+esc(f.ad)+'</h1>'+
+     '<div class="detail-meta"><span>'+esc(f.status||"Arşiv")+'</span><span>'+esc(f.yil||"Yıl açıklanacak")+'</span><span>'+esc(f.sure||"Süre açıklanacak")+'</span></div>'+
+     '<div class="detail-genres">'+esc(f.tur||"Tür bilgisi yakında")+'</div>'+
+    '</div>'+
+   '</div>'+
+  '</section>'+
+  '<div class="detail-content">'+
+   '<section class="detail-synopsis"><div class="detail-section-kicker">HİKÂYE</div><h2>Her hikâyenin ardında bir gerçek var.</h2><p>'+esc(f.konu||"Filmin konusu yakında açıklanacak.")+'</p></section>'+
+   '<section class="detail-credits"><div class="detail-section-kicker">YAPIM KÜNYESİ</div><h2>Filmin arkasındaki imzalar</h2><div class="credit-grid">'+credits.map(c=>'<div class="credit-item"><small>'+c[0]+'</small><b>'+esc(c[1])+'</b></div>').join("")+'</div></section>'+
+   media+
+  '</div>'+
+ '</article>';
+ show("detailOverlay");
+}
 document.querySelectorAll("[data-filter]").forEach(x=>x.onclick=()=>{activeFilter=x.dataset.filter;render();$("arsiv").scrollIntoView({behavior:"smooth"})});
 $("clearFilter").onclick=()=>{activeFilter="Tümü";render()};
 function setAuthMode(register){
